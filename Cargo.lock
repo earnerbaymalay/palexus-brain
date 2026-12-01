@@ -443,9 +443,9 @@ dependencies = [
 
 [[package]]
 name = "cookie"
-version = "0.18.1"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ddef33a339a91ea89fb53151bd0a4689cfce27055c291dfa69945475d22c747"
+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
 dependencies = [
  "time",
  "version_check",
@@ -700,9 +700,9 @@ dependencies = [
  "chrono",
  "directories",
  "log",
+ "palexus-core",
  "serde",
  "serde_json",
- "palexus-core",
  "tauri",
  "tauri-build",
  "tempfile",
@@ -2372,6 +2372,38 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 
 [[package]]
+name = "palexus"
+version = "1.0.0"
+dependencies = [
+ "clap",
+ "crossterm",
+ "dirs",
+ "palexus-core",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "palexus-core"
+version = "1.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "diffy",
+ "hex",
+ "keyring",
+ "notify",
+ "regex",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "tiny_http",
+ "toml 0.8.23",
+ "ureq",
+]
+
+[[package]]
 name = "pango"
 version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3339,38 +3371,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
-]
-
-[[package]]
-name = "palexus"
-version = "1.0.0"
-dependencies = [
- "clap",
- "crossterm",
- "dirs",
- "serde_json",
- "palexus-core",
- "tempfile",
-]
-
-[[package]]
-name = "palexus-core"
-version = "1.0.0"
-dependencies = [
- "base64 0.22.1",
- "diffy",
- "hex",
- "keyring",
- "notify",
- "regex",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "tiny_http",
- "toml 0.8.23",
- "ureq",
 ]
 
 [[package]]
