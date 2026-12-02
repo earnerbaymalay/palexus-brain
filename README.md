@@ -567,7 +567,7 @@ Contributions are warmly welcomed! To get started:
 3. Run `cargo test --workspace` and `pnpm test` to ensure all tests pass.
 4. Submit a Pull Request.
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the **Apache License 2.0** — see the [LICENSE](LICENSE) file for details.
 
 <div align="center">
 <sub>Built with Rust, Tauri 2, and React. Zero telemetry. Offline first.</sub>
