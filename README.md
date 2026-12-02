@@ -46,6 +46,18 @@
 
 </div>
 
+## Prerequisites
+
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| Node.js | 20+ | desktop UI build |
+| pnpm | 8+ | workspace package manager |
+| Rust (cargo) | 1.75+ | core engine, Tauri app |
+| Git | any | clone / dependencies |
+| [Tauri 2 system libs](https://v2.tauri.app/start/prerequisites/) | - | WebView2 (Windows), webkit2gtk (Linux) |
+
+Run `node scripts/prereqs.mjs` for a guided check: it reports what is missing, shows the exact install command for your OS and asks before running it (`--check` report-only, `--yes` accept all). No sibling repositories or specific folder layout are required.
+
 ## Table of Contents
 
 - [What is PALEXUS?](#what-is-palexus)
