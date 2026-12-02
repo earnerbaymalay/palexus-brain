@@ -17,7 +17,7 @@
 │       ●  ●  ●        ██║     ██║  ██║███████╗███████╗██╔╝ ██╗╚██████╔╝███████║         │
 │                      ╚═╝     ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝         │
 │                                                                                        │
-│   Dual-Zone Architecture · 15-Tool Star Topology · 100% Local · Zero Telemetry · MIT   │
+│  Dual-Zone Architecture · 15-Tool Star Topology · 100% Local · Zero Telemetry · Apache │
 ├────────────────────────────────────────────────────────────────────────────────────────┤
 │  SYSTEM PARITY: [██ ██████] 15/15 (100%)     │  TOKEN GATING:   [████████·] 93% (-139k)│
 │  GATEWAY PROXY: ● 127.0.0.1:8088 (Ollama)   │  ZERO TELEMETRY: ● 0 Packets (Audited)   │
@@ -32,7 +32,7 @@
 [![E2E Vitest](https://img.shields.io/badge/E2E_Tests-160%2F160_Passed-success?style=flat-square&logo=vitest)](packages/e2e/)
 [![Rust Tests](https://img.shields.io/badge/Rust_Tests-258%2F258_Passed-success?style=flat-square&logo=rust)](packages/core/)
 [![GitHub release](https://img.shields.io/github/v/release/earnerbaymalay/palexus?style=flat-square)](https://github.com/earnerbaymalay/palexus-brain/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg?style=flat-square)](LICENSE)
 [![Open Source](https://img.shields.io/badge/source-100%25_open-1d9bf0?style=flat-square&logo=opensourceinitiative)](https://github.com/earnerbaymalay/palexus-brain)
 [![Zero Telemetry](https://img.shields.io/badge/telemetry-zero-3fb950?style=flat-square)](docs/security.md)
 [![Local Only](https://img.shields.io/badge/execution-100%25_local-3fb950?style=flat-square)](docs/security.md)
@@ -91,7 +91,7 @@ Your AI tooling config touches every API key and every rule you've written — P
 | **100% Local Execution** | Every scan, import, and projection runs on-device. No external API calls, no sync servers, no round-trips. |
 | **Zero Telemetry** | No phone-home calls, no usage tracking, no third-party crash reporting — auditable directly in source. |
 | **OS Keychain Secrets** | API keys live in `libsecret` / macOS Keychain / Windows Credential Manager. Projected configs only hold `${ENV_VAR}` references — raw secrets are never written to plaintext. |
-| **Fully Open Source** | MIT licensed, every line of the Rust core and every adapter auditable on GitHub. |
+| **Fully Open Source** | Apache-2.0 licensed, every line of the Rust core and every adapter auditable on GitHub. |
 | **Pre-op Snapshots & Rollback** | Nothing is written without a dry-run preview first, and every change ships with an instant Git undo path. |
 
 Full detail in the **[Security & Threat Model Audit](docs/security.md)**.
