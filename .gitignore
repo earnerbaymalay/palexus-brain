@@ -4,8 +4,13 @@ node_modules/
 dist/
 apps/desktop/src-tauri/gen/
 .agents/
+.ai/
+.claude/
 .claudinio.json
 .claudinio/
+.cursor/
+.qwen/
+.vscode/
 bin/
 release-artifacts/
 transperth_*.svg
