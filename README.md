@@ -572,3 +572,9 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 <div align="center">
 <sub>Built with Rust, Tauri 2, and React. Zero telemetry. Offline first.</sub>
 </div>
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). You may use, modify and redistribute this project, including commercially, provided you keep the copyright notice and the [NOTICE](NOTICE) file, credit the original project and author (earnerbaymalay), and state any changes you made. The name "Palexus Brain" and related branding are not licensed for use as the name of a derivative product.
+
+If you build on Palexus Brain, please link to https://github.com/earnerbaymalay/palexus-brain in your README or credits screen.
