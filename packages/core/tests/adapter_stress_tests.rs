@@ -140,8 +140,10 @@ fn test_cline_adapter_very_long_rules_and_special_chars() {
 #[test]
 fn test_cline_adapter_project_io_error() {
     let adapter = ClineAdapter;
-    // Attempting to project to a non-existent path that cannot be created
-    let bad_path = std::path::Path::new("/nonexistent_directory_xyz/abc");
+    // Attempting to project under a regular file path cannot create subdirectories
+    let dir = tempdir().unwrap();
+    let bad_path = dir.path().join("not_a_dir");
+    std::fs::write(&bad_path, b"blocker").unwrap();
 
     let skills = vec![Skill {
         id: "cline-rules".to_string(),
@@ -152,7 +154,7 @@ fn test_cline_adapter_project_io_error() {
         sha256: "123".to_string(),
     }];
 
-    let result = adapter.project(bad_path, &skills, &[], &[]);
+    let result = adapter.project(&bad_path, &skills, &[], &[]);
     assert!(matches!(result, Err(AdapterError::Io(_))));
 }
 
@@ -345,6 +347,7 @@ fn test_github_copilot_adapter_path_traversal_is_blocked() {
     );
 }
 
+#[cfg(unix)]
 #[test]
 fn test_github_copilot_adapter_symlink_loop_does_not_hang() {
     let dir = tempdir().unwrap();

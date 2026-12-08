@@ -464,6 +464,7 @@ mod registry_tests {
 #[cfg(test)]
 mod safe_join_tests {
     use super::*;
+    #[cfg(unix)]
     use tempfile::tempdir;
 
     #[test]

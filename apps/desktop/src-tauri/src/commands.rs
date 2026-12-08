@@ -537,8 +537,15 @@ pub async fn heal_vitals(brain: Option<String>, tools: Option<String>) -> Result
 pub fn run_heal_vitals(brain: Option<String>, tools: Option<String>) -> Result<usize, String> {
     let brain_root = resolve_brain_root(brain)?;
     let tool_root = resolve_tool_root(tools)?;
-    let home = directories::UserDirs::new().map(|d| d.home_dir().to_path_buf());
-    check_heal_target(&brain_root, home.as_deref())?;
+    if let Some(home) = directories::UserDirs::new().map(|d| d.home_dir().to_path_buf()) {
+        check_heal_target(&brain_root, Some(&home))?;
+    }
+    if let Some(env_home) = std::env::var_os("HOME")
+        .filter(|v| !v.is_empty())
+        .map(PathBuf::from)
+    {
+        check_heal_target(&brain_root, Some(&env_home))?;
+    }
 
     let ctx = DoctorContext {
         brain_root: brain_root.clone(),

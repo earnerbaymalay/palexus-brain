@@ -311,9 +311,16 @@ mod tests {
         assert_eq!(log.lines().count(), 1);
     }
 
+    fn init_test_repo(dir: &Path) {
+        ensure_repo(dir).unwrap();
+        // Isolate unit test temp repos from host-global git hooks (e.g. Conventional Commits).
+        run_git(dir, &["config", "core.hooksPath", ".git/hooks"]).unwrap();
+    }
+
     #[test]
     fn rollback_restores_working_tree_byte_identical_and_preserves_history() {
         let dir = tempfile::tempdir().unwrap();
+        init_test_repo(dir.path());
 
         fs::write(dir.path().join("a.yaml"), "version: 1").unwrap();
         fs::write(dir.path().join("b.yaml"), "version: 1").unwrap();
@@ -345,6 +352,7 @@ mod tests {
     #[test]
     fn rollback_to_current_commit_without_staged_changes_does_not_halt() {
         let dir = tempfile::tempdir().unwrap();
+        init_test_repo(dir.path());
         fs::write(dir.path().join("a.yaml"), "version: 1").unwrap();
         let initial_sha = snapshot(dir.path(), "initial").unwrap();
 
@@ -362,6 +370,7 @@ mod tests {
     #[test]
     fn rollback_rejects_flag_shaped_revisions_instead_of_parsing_them() {
         let dir = tempfile::tempdir().unwrap();
+        init_test_repo(dir.path());
         fs::write(dir.path().join("a.yaml"), "version: 1").unwrap();
         snapshot(dir.path(), "initial").unwrap();
 
